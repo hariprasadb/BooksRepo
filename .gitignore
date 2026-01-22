@@ -1,0 +1,9 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+*.vsidx
+/BookStore/.vs/BookStore/v17/.suo
+/BookStore/.vs/BookStore/v17/DocumentLayout.json
+/BookStore/BookMVC/bin/Debug/net8.0
+/BookStore/BookMVC/obj

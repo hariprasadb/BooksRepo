@@ -1,0 +1,29 @@
+﻿@model List<Book>
+@{
+    ViewData["Title"] = "Home Page";
+    int rowIndex = 0;
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <table border="2" cellpadding="1" cellspacing="1">
+        <thead>
+        <th>S.No.</th>
+        <th>Book Title</th>
+        <th>Author</th>
+        <th>Price</th>
+        </thead>
+        <tbody>
+            @foreach (var book in Model)
+            {
+                rowIndex++;
+                <tr>
+                    <td>@rowIndex.ToString() </td>
+                    <td>@book.Name </td>
+                    <td>@book.Author </td>
+                    <td>@book.Price </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
