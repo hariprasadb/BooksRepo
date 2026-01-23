@@ -28,7 +28,7 @@ spec:
                 secretKeyRef:
                   name: sqldb-secret
                   key: sqlpassword
-            - name: ConnectionString__Database
+            - name: ConnectionString__sqlDB
               value: Server=booksql-service;Database=BookDB;User Id=sa;Password=$(SQL_PASSWORD);Encrypt=False;TrustServerCertificate=true
           resources:
             requests:
