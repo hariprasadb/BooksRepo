@@ -9,8 +9,8 @@ trigger:
     paths:
          include:
          -   BookStore/BookMVC/*
-         -   BookStore/K8s/shoppingclient.yaml
-         -   Book
+         -   BookStore/K8s/bookmvc.yaml
+         
 resources:
 - repo: self
 
@@ -48,7 +48,7 @@ stages:
         tags: |
           $(tag)
 
-    - upload: manifests
+    - upload: BookStore/K8s
       artifact: manifests
 
 - stage: Deploy
