@@ -18,7 +18,7 @@ variables:
 
   # Container registry service connection established during pipeline creation
   dockerRegistryServiceConnection: 'a65a1302-dba3-4bd8-913e-59cf1dbdd30a'
-  imageRepository: 'BoooksAPI'
+  imageRepository: 'boooksapi'
   containerRegistry: 'bookshooppingacr.azurecr.io'
   dockerfilePath: 'BookStore/BoooksAPI/Dockerfile'
   tag: '$(Build.BuildId)'
