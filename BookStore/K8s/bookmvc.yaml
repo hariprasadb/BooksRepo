@@ -16,7 +16,7 @@ spec:
         app: bookmvcdeploy
     spec:
       containers:
-        - image: hariprasadbrao/bookmvc:latest
+        - image: bookshooppingacr.azurecr.io/bookmvc
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
