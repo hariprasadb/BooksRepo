@@ -10,7 +10,7 @@ trigger:
          include:
          -   BookStore/BookMVC/*
          -   BookStore/K8s/shoppingclient.yaml
-
+         -   Book
 resources:
 - repo: self
 
@@ -20,7 +20,7 @@ variables:
   dockerRegistryServiceConnection: 'a65a1302-dba3-4bd8-913e-59cf1dbdd30a'
   imageRepository: 'bookmvc'
   containerRegistry: 'bookshooppingacr.azurecr.io'
-  dockerfilePath: 'BookMVC/Dockerfile'
+  dockerfilePath: 'BookStore/BookMVC/Dockerfile'
   tag: '$(Build.BuildId)'
   imagePullSecret: 'bookshooppingacr4d38-auth'
 
