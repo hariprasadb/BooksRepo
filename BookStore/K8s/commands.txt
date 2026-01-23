@@ -12,3 +12,12 @@ kubectl port-forward service/bookmvcservice 30001:8001
 
 kubectl delete deployment.apps/bookmvcdeploy
 kubectl delete service/bookmvcservice
+
+
+az acr create --resource-group myresourceGroup --name smartshoppingacr --sku basic
+
+az acr create --resource-group myresourceGroup --name bookshooppingacr --sku basic
+
+az aks create --resource-group myResourceGroup --name shoppingAKSCluster --node-count 1 --generate-ssh-keys --attach-acr smartshoppingacr
+
+az aks update --resource-group myResourceGroup  --name shoppingAKSCluster --attach-acr bookshooppingacr
