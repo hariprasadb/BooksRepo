@@ -8,8 +8,8 @@ trigger:
         - main
     paths:
          include:
-         -   $(Pipeline.Workspace)/BookStore/BookMVC/*
-         -   $(Pipeline.Workspace)/BookStore/K8s/shoppingclient.yaml
+         -   BookStore/BookMVC/*
+         -   BookStore/K8s/shoppingclient.yaml
 
 resources:
 - repo: self
@@ -20,7 +20,8 @@ variables:
   dockerRegistryServiceConnection: 'a65a1302-dba3-4bd8-913e-59cf1dbdd30a'
   imageRepository: 'bookmvc'
   containerRegistry: 'bookshooppingacr.azurecr.io'
-  dockerfilePath: '**/Dockerfile'
+  buildContext: $(Build.SourcesDirectory)/BookStore
+  dockerfilePath: 'BookMVC/Dockerfile'
   tag: '$(Build.BuildId)'
   imagePullSecret: 'bookshooppingacr4d38-auth'
 
