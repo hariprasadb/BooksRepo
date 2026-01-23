@@ -15,8 +15,9 @@ resources:
 
 variables:
 
-  # Container registry service connection established during pipeline creation
-  tag: '$(Build.BuildId)'
+
+  # Agent VM image name
+  vmImageName: 'ubuntu-latest'
 
   
 
@@ -26,6 +27,8 @@ stages:
   jobs:
   - job: Build
     displayName: Build
+    pool:
+      vmImage: $(vmImageName)
     steps:
     - upload: BookStore/K8s
       artifact: K8s
