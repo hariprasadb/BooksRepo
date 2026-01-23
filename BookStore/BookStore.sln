@@ -8,7 +8,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "K8s", "K8s", "{0E98F206-8F67-443E-BFE0-EF924D09ACF0}"
 	ProjectSection(SolutionItems) = preProject
 		K8s\bookmvc.yaml = K8s\bookmvc.yaml
-		booksapi.yaml = booksapi.yaml
+		K8s\booksapi.yaml = K8s\booksapi.yaml
 		K8s\booksqldb.yaml = K8s\booksqldb.yaml
 		K8s\commands.txt = K8s\commands.txt
 		K8s\sqlsecret.yaml = K8s\sqlsecret.yaml
