@@ -1,0 +1,19 @@
+apiVersion : apps/v1
+kind: Deployment
+metadata:
+  name: bookmvc 
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bookmvc
+  template:
+    metadata:
+      labels:
+        app: bookmvc 
+    spec:
+      containers:
+        - name: bookmvc 
+          image: bookshooppingacr.azurecr.io/bookmvc
+          ports:
+          - containerPort: 8080
