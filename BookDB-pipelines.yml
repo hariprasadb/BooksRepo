@@ -8,7 +8,7 @@ trigger:
         - main
     paths:
          include:
-         -   BookStore/K8s/*
+         -   BookStore/K8s/booksqldb.yaml
          
 resources:
 - repo: self
