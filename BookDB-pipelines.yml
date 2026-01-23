@@ -1,0 +1,64 @@
+# Deploy to Azure Kubernetes Service
+# Build and push image to Azure Container Registry; Deploy to Azure Kubernetes Service
+# https://docs.microsoft.com/azure/devops/pipelines/languages/docker
+
+trigger:
+    branches:
+        include:
+        - main
+    paths:
+         include:
+         -   BookStore/K8s/*
+         
+resources:
+- repo: self
+
+variables:
+
+  # Container registry service connection established during pipeline creation
+  tag: '$(Build.BuildId)'
+
+  
+
+stages:
+- stage: Build
+  displayName: Build stage
+  jobs:
+  - job: Build
+    displayName: Build
+    steps:
+    - upload: BookStore/K8s
+      artifact: K8s
+
+- stage: Deploy
+  displayName: Deploy stage
+  dependsOn: Build
+
+  jobs:
+  - deployment: Deploy
+    displayName: Deploy
+    pool:
+      vmImage: $(vmImageName)
+    environment: 'hariprasadbBooksRepo.default'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - task: KubernetesManifest@0
+            displayName: Deploy to Kubernetes cluster
+            inputs:
+              action: deploy
+              manifests: |
+                $(Pipeline.Workspace)/K8s/sqlsecret.yaml
+              containers: |
+                $(containerRegistry)/$(imageRepository):$(tag)
+
+          - task: KubernetesManifest@0
+            displayName: Deploy to Kubernetes cluster
+            inputs:
+              action: deploy
+              manifests: |
+                $(Pipeline.Workspace)/K8s/bookmvc.yaml
+              containers: |
+                $(containerRegistry)/$(imageRepository):$(tag)
+

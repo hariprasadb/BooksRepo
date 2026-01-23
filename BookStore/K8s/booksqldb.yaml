@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: booksql-deployment
+  labels:
+    app: booksql
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: booksql
+  template:
+    metadata:
+      labels:
+        app: booksql
+    spec:
+      containers:
+        - name: booksql
+          image: mcr.microsoft.com/mssql/server
+          ports:
+            - containerPort: 1433
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "500m"
+            limits:
+              memory: "1Gi"
+              cpu: "1"
+          env:
+            - name: ACCEPT_EULA   
+              value: Y                  
+            - name: SA_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: sqldb-secret
+                  key: sqlpassword
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: booksql-service
+spec:
+  selector:
+    app: booksql
+  ports:
+    - protocol: TCP
+      port: 1433
+      targetPort: 1433
+  type: LoadBalancer
