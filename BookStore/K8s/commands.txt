@@ -1,0 +1,14 @@
+docker images
+docker tag  78aebc5e0028  ********/bookmvc:latest
+docker push  hariprasadbrao/bookmvc:latest
+
+kubectl create deployment bookmvc --image=******/bookmvc --replicas=2 --dry-run=client -o yaml
+kubectl create service nodeport bookmvcservice --tcp=8080:8080 --dry-run=client  -o yaml
+kubectl apply -f bookmvc.yaml
+kubectl port-forward  service/bookmvcservice  30001:8001
+
+kubectl port-forward service/bookmvcservice 30001:8001
+
+
+kubectl delete deployment.apps/bookmvcdeploy
+kubectl delete service/bookmvcservice

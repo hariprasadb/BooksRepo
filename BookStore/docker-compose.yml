@@ -1,0 +1,6 @@
+services:
+  bookmvc:
+    image: ${DOCKER_REGISTRY-}bookmvc
+    build:
+      context: .
+      dockerfile: BookMVC/Dockerfile
