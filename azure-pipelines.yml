@@ -20,7 +20,6 @@ variables:
   dockerRegistryServiceConnection: 'a65a1302-dba3-4bd8-913e-59cf1dbdd30a'
   imageRepository: 'bookmvc'
   containerRegistry: 'bookshooppingacr.azurecr.io'
-  buildContext: $(Build.SourcesDirectory)/BookStore
   dockerfilePath: 'BookMVC/Dockerfile'
   tag: '$(Build.BuildId)'
   imagePullSecret: 'bookshooppingacr4d38-auth'
@@ -45,6 +44,7 @@ stages:
         repository: $(imageRepository)
         dockerfile: $(dockerfilePath)
         containerRegistry: $(dockerRegistryServiceConnection)
+        buildContext: $(Build.SourcesDirectory)/BookStore
         tags: |
           $(tag)
 
