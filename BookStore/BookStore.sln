@@ -8,11 +8,15 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "K8s", "K8s", "{0E98F206-8F67-443E-BFE0-EF924D09ACF0}"
 	ProjectSection(SolutionItems) = preProject
 		K8s\bookmvc.yaml = K8s\bookmvc.yaml
+		booksapi.yaml = booksapi.yaml
 		K8s\booksqldb.yaml = K8s\booksqldb.yaml
 		K8s\commands.txt = K8s\commands.txt
+		K8s\sqlsecret.yaml = K8s\sqlsecret.yaml
 	EndProjectSection
 EndProject
 Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{6725A543-4746-4387-A7EA-987728751B69}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BoooksAPI", "BoooksAPI\BoooksAPI.csproj", "{877D6996-1E44-41F6-B1C7-09457B9B8107}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -28,6 +32,10 @@ Global
 		{6725A543-4746-4387-A7EA-987728751B69}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6725A543-4746-4387-A7EA-987728751B69}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6725A543-4746-4387-A7EA-987728751B69}.Release|Any CPU.Build.0 = Release|Any CPU
+		{877D6996-1E44-41F6-B1C7-09457B9B8107}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{877D6996-1E44-41F6-B1C7-09457B9B8107}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{877D6996-1E44-41F6-B1C7-09457B9B8107}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{877D6996-1E44-41F6-B1C7-09457B9B8107}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
