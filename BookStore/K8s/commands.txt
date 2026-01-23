@@ -21,3 +21,7 @@ az acr create --resource-group myresourceGroup --name bookshooppingacr --sku bas
 az aks create --resource-group myResourceGroup --name shoppingAKSCluster --node-count 1 --generate-ssh-keys --attach-acr smartshoppingacr
 
 az aks update --resource-group myResourceGroup  --name shoppingAKSCluster --attach-acr bookshooppingacr
+
+az aks update -n <aks-cluster-name> -g <resource-group> --attach-acr bookshooppingacr
+
+az aks show -n shoppingAKSCluster -g myResourceGroup --query "servicePrincipalProfile"
