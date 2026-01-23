@@ -22,3 +22,5 @@
 /BookStore/bin/Debug/BookMVC.runtimeconfig.json
 /BookStore/bin/Debug/BookMVC.staticwebassets.runtime.json
 /BookStore/obj
+/BookStore/BoooksAPI/obj
+/BookStore/BoooksAPI/bin/Debug/net8.0
