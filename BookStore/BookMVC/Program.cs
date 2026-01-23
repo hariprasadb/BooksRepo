@@ -3,6 +3,24 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+
+builder.Services.AddHttpClient("booksAPIClient", client =>
+{
+    var apiUrl = builder.Configuration.GetValue<string>("BooksAPIURL")!;
+    client.BaseAddress = new Uri(apiUrl);
+
+
+
+}).ConfigurePrimaryHttpMessageHandler(() =>
+{
+    var handler = new HttpClientHandler()
+    {
+        ServerCertificateCustomValidationCallback =
+         HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
+    };
+    return handler;
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

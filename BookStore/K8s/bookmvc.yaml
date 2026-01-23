@@ -23,6 +23,11 @@ spec:
           env:
             - name: ASPNETCORE_ENVIRONMENT
               value: Development
+            - name: BooksAPIURL
+              valueFrom:
+                  configMapKeyRef:
+                    name: booksapi-configmap
+                    key: booksapi_url
           name: bookmvccontainer
           resources:
             requests:

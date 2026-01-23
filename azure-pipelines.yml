@@ -10,6 +10,7 @@ trigger:
          include:
          -   BookStore/BookMVC/*
          -   BookStore/K8s/bookmvc.yaml
+         -   BookStore/K8s/booksapi-configmap.yaml
          
 resources:
 - repo: self
@@ -71,6 +72,18 @@ stages:
               action: createSecret
               secretName: $(imagePullSecret)
               dockerRegistryEndpoint: $(dockerRegistryServiceConnection)
+
+         - task: KubernetesManifest@0
+            displayName: Deploy to Kubernetes cluster
+            inputs:
+              action: deploy
+              manifests: |
+                $(Pipeline.Workspace)/K8s/booksapiconfigmap.yaml
+              imagePullSecrets: |
+                $(imagePullSecret)
+              containers: |
+                $(containerRegistry)/$(imageRepository):$(tag)
+
 
           - task: KubernetesManifest@0
             displayName: Deploy to Kubernetes cluster
