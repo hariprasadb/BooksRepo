@@ -1,6 +1,6 @@
 docker images
 docker tag  78aebc5e0028  ********/bookmvc:latest
-docker push  hariprasadbrao/bookmvc:latest
+docker push  ********/bookmvc:latest
 
 kubectl create deployment bookmvc --image=******/bookmvc --replicas=2 --dry-run=client -o yaml
 kubectl create service nodeport bookmvcservice --tcp=8080:8080 --dry-run=client  -o yaml
