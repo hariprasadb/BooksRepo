@@ -8,8 +8,8 @@ trigger:
         - main
     paths:
          include:
-         -  Shopping/Shopping.Client/*
-         -  aks/shoppingclient.yaml
+         -   $(Pipeline.Workspace)/BookStore/BookMVC/*
+         -   $(Pipeline.Workspace)/BookStore/K8s/shoppingclient.yaml
 
 resources:
 - repo: self
@@ -76,7 +76,7 @@ stages:
             inputs:
               action: deploy
               manifests: |
-                $(Pipeline.Workspace)/BookStore/bookmvc.yaml
+                $(Pipeline.Workspace)/BookStore/K8s/bookmvc.yaml
               imagePullSecrets: |
                 $(imagePullSecret)
               containers: |
