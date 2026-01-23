@@ -68,7 +68,7 @@ app.MapPost("/Books", async (CreateBookRequest bookRequest, BookDBContext dBCont
  
 var scope = app.Services.CreateScope();
 var dbContext = scope.ServiceProvider.GetRequiredService<BookDBContext>();
-dbContext.Database.EnsureCreated();
+//dbContext.Database.EnsureCreated();
  
 app.Run();
 
