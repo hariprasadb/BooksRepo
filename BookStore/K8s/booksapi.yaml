@@ -43,7 +43,7 @@ kind: Service
 metadata:
   name: bookapiservice
 spec:
-  type: NodePort
+  type: LoadBalancer
   selector:
     app: bookapideploy
   ports:
