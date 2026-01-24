@@ -34,7 +34,10 @@ app.MapGet("/Books", async (BookDBContext dBContext) =>
 {
 
     var books = await dBContext.Books.ToListAsync();
-
+     foreach(var book in books)
+    {
+        book.Price -= 5;
+    };
     return books;
 })
 .WithName("GetBooks")
@@ -45,7 +48,7 @@ app.MapGet("/Books/{Id}", async (BookDBContext dBContext, int Id) =>
 {
 
     var book = await dBContext.Books.Where(O => O.Id == Id).FirstOrDefaultAsync();
-
+    book.Price -= 5;
     return book;
 })
 .WithName("GetBookById")
