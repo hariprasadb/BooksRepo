@@ -11,7 +11,9 @@
         <th>S.No.</th>
         <th>Book Title</th>
         <th>Author</th>
+        <th>Publication</th>
         <th>Price</th>
+
         </thead>
         <tbody>
             @foreach (var book in Model)
@@ -21,6 +23,7 @@
                     <td>@rowIndex.ToString() </td>
                     <td>@book.Name </td>
                     <td>@book.Author </td>
+                        <th>@book.Publication</th>
                     <td>@book.Price </td>
                 </tr>
             }

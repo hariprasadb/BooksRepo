@@ -57,7 +57,8 @@ app.MapPost("/Books", async (CreateBookRequest bookRequest, BookDBContext dBCont
                                     Name= bookRequest.Name,
                                     Author= bookRequest.Author,
                                     Price= bookRequest.Price,
-                                };
+                                    Publication= bookRequest.Publication
+    };
     
     dBContext.Books.Add(newBook);
     await dBContext.SaveChangesAsync();
@@ -72,4 +73,4 @@ var dbContext = scope.ServiceProvider.GetRequiredService<BookDBContext>();
  
 app.Run();
 
-public record CreateBookRequest(string Name, string Author, int Price);
+public record CreateBookRequest(string Name, string Author, int Price, string Publication);
